@@ -125,6 +125,45 @@ The agents run as Hermes profiles in a Docker sandbox. Plain-code services hold 
 - [docs/N8N.md](docs/N8N.md): the workflow engine
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [THIRD_PARTY.md](THIRD_PARTY.md)
 
+## Test
+
+Run the tests as a normal user, not as root.
+
+```bash
+fleetctl test
+python3 -B -m pytest -m "not deployed" core/tests/policy tests/unit tests/injection
+```
+
+The tests need Python 3.10 or newer, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH.
+CI runs the same tests on every push and pull request.
+
+## Deploy
+
+There is no build step. `./install.sh` installs the tree on the machine.
+A later change goes in with `fleetctl update`, which runs the merger gates. See `RUNBOOK.md`.
+
+## Environment variables
+
+Secrets do not go in a `.env` file. `fleetctl secret set NAME` writes each one to the file that its service reads.
+`.env.example` lists every secret name with a placeholder. It is generated from `config/secrets.yaml`.
+
+## Folder map
+
+- `agents/`: the role and tools of each agent.
+- `core/`: the locked core with the rules, policy tests, and kill switch.
+- `ops/`: every service and the `fleetctl` command line.
+- `config/`, `systemd/`, `install/`: config, unit files, and the installer.
+- `skills/`, `vendor/`: vendored skills and pinned software.
+- `tests/`: unit and injection tests.
+- `evals/cases.jsonl`: behaviour cases for approvals and the Publisher gates.
+- `docs/`: architecture, security, runbook, and providers.
+
+## Known issues
+
+- An approval cannot be revoked. One `release` approval covers every later post and deploy of a project.
+- The `spec` and `install` approvals are not checked in code.
+- Tests run as root fail, because the code then tries to change file owners.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). The parts that this project installs have their own licenses. See [THIRD_PARTY.md](THIRD_PARTY.md).
