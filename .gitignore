@@ -43,3 +43,11 @@ node_modules/
 n8n/data/
 n8n/files/
 n8n/secrets.env
+
+# Added by the December 2026 cleanup
+.env.*
+!.env.example
+settings.local.json
+.claude/settings.local.json
+/dist/
+/build/

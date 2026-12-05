@@ -1,16 +1,20 @@
-# gitleaks settings for agent-fleet.
-# The default rules stay on. The allowlist below covers only the fake values that tests use.
-# A fake value must start with one of these prefixes. A real secret never does.
-title = "agent-fleet gitleaks config"
+# gitleaks settings for free-agent-fleet. Needs gitleaks 8.25 or newer (pinned: 8.30.1).
+# The default rules stay on. The allowlists below cover only the fake values that tests use
+# and the pin files that hold public SHA-256 hashes.
+# Use only [[allowlists]] tables. gitleaks 8.30 refuses a file that mixes them with the old [allowlist] form.
+title = "free-agent-fleet gitleaks config"
 
 [extend]
 useDefault = true
 
-[allowlist]
-description = "Fake values in tests, and the pin files that hold public SHA-256 hashes."
+[[allowlists]]
+description = "Pin files that hold public SHA-256 hashes of pinned software."
 paths = [
   '''^vendor/(pins\.env|LOCK\.md|guard-requirements\.txt)$''',
 ]
+
+[[allowlists]]
+description = "Fake values in tests. A fake value starts with one of these prefixes. A real secret never does."
 regexes = [
   '''pw-test-[A-Za-z0-9\-]+''',
   '''sk-fake-[A-Za-z0-9]+''',
