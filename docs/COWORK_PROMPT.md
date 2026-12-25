@@ -164,7 +164,7 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
         "description": "Export the current conversation (bare /save shows usage)",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "<json|md|html> [filename] [redact]"
+        "usage_hint": "(json|md|html) [filename] [redact]"
       },
       {
         "command": "/retry",
@@ -232,14 +232,14 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
         "description": "Run a prompt in a separate background session",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "<prompt>"
+        "usage_hint": "[prompt]"
       },
       {
         "command": "/btw",
         "description": "Ask a side question about the current conversation without interrupting it",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "<question>"
+        "usage_hint": "[question]"
       },
       {
         "command": "/agents",
@@ -252,28 +252,28 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
         "description": "Queue a prompt for the next turn, or list/edit/rm/move/clear queued prompts",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "[<prompt>|list|edit N <prompt>|rm N|move A B|clear]"
+        "usage_hint": "[prompt|list|edit N prompt|rm N|move A B|clear]"
       },
       {
         "command": "/steer",
         "description": "Inject a message after the next tool call without interrupting",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "<prompt>"
+        "usage_hint": "[prompt]"
       },
       {
         "command": "/goal",
         "description": "Set a standing goal Hermes works on across turns until achieved",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "[text | -- <text> | draft <text> | show | gate add <cmd> | pause | resume | clear | status | wait <p"
+        "usage_hint": "[text | -- text | draft text | show | gate add cmd | pause | resume | clear | status | wait period]"
       },
       {
         "command": "/loop",
         "description": "Re-run a prompt on a recurring interval in this session",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "[interval] <prompt> [--times N] [--until <condition>] | status | pause | resume | stop"
+        "usage_hint": "[interval] prompt [--times N] [--until condition] | status | pause | resume | stop"
       },
       {
         "command": "/plan",
@@ -386,7 +386,7 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
       },
       {
         "command": "/bundles",
-        "description": "List skill bundles (aliases /<name> for multiple skills)",
+        "description": "List skill bundles (aliases for multiple skills by name)",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands"
       },
@@ -395,7 +395,7 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
         "description": "Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "<what to learn from>"
+        "usage_hint": "[what to learn from]"
       },
       {
         "command": "/suggestions",
@@ -446,10 +446,10 @@ Owner next: run fleetctl slack bootstrap, then fleetctl config set slack.sink_mo
       },
       {
         "command": "/help",
-        "description": "Show available commands (/help skills lists skill commands, /help <text> filters)",
+        "description": "Show available commands (/help skills lists skill commands, /help text filters)",
         "should_escape": false,
         "url": "https://hermes-agent.local/slack/commands",
-        "usage_hint": "[skills|<filter>]"
+        "usage_hint": "[skills|filter]"
       },
       {
         "command": "/restart",
