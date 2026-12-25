@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Every agent (Claude Code, Cowork, Codex, Hermes) reads this file before it does anything.
-Confirm with this first line in your reply: "Read AGENTS.md (version <date>)."
+Confirm with this first line in your reply: "Read AGENTS.md (version 2026-11-30)." Use the version date in the file.
 
 AGENT-RULES START (version 2026-11-30)
 These are stand-in rules. The agents-kit installer replaces everything between the
@@ -80,6 +80,6 @@ Run the tests as a normal user. There is no build step.
 - `config/`, `systemd/`, `install/`: config, unit files, and the installer.
 - `skills/`, `vendor/`: vendored skills and pinned software.
 - `tests/`: unit and injection tests.
-- `docs/`: architecture, security, runbook, providers.
+- `docs/`: architecture, security, runbook, providers, Slack, n8n, dry run, and prompts.
 - `evals/cases.jsonl`: behaviour cases for approvals and the Publisher gates. `tests/unit/test_evals_cases.py` runs them.
 - Also read PROJECT_CONTEXT.md, SCOPE.md and DECISIONS.md.
