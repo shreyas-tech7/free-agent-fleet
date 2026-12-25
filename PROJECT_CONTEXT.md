@@ -17,7 +17,7 @@ It spends no money and uses free plans only.
 
 ## Where things live
 
-- Agent roles: `agents/<name>/SOUL.md` and `agent.yaml`.
+- Agent roles: the `SOUL.md` and `agent.yaml` files in each folder under `agents/`.
 - Locked rules and policy tests: `core/`.
 - Services: `ops/`. The command line is `ops/fleetctl/`.
 - Approvals: `ops/control/approvals.py`. The Publisher and the Deployer call it.
@@ -29,14 +29,13 @@ It spends no money and uses free plans only.
 The tree comes from an export of a private repository. A new export replaces most files.
 Files that only this repository has (DECISIONS.md, PROJECT_CONTEXT.md, RUNBOOK.md, SCOPE.md, evals, CI) must also go into that export, or the next sync removes them.
 
-## Current state (2026-12-02)
+## Current state (2026-12-25)
 
-- main holds the export of 2026-11-16. PR 1 (sync/2026-11-18) is open and not merged.
+- main holds the export of 2026-11-18. PR 1 is merged.
 - The test suites pass when run as a normal user with gitleaks on the PATH.
-- There was no CI on GitHub before this cleanup. The cleanup adds `.github/workflows/ci.yml`.
+- CI runs `.github/workflows/ci.yml` on every push and pull request.
 
 ## Next work
 
-1. Merge or close PR 1, then sync the newer export.
+1. Sync the newer export, and put these cleanup files into it.
 2. Add a way for the owner to revoke an approval.
-3. Put the cleanup files into the export so the next sync keeps them.
