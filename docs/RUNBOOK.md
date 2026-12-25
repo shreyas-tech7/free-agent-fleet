@@ -58,7 +58,7 @@ fleetctl doctor
 
 Restart a service after the revert if it changed: `sudo systemctl restart agent-fleet-publisher`.
 
-The agents keep their own clone at `/var/lib/agent-fleet/work/agent-fleet`. The merger moves it to the new main only after the health check passes. If the clone ever drifts away from the live main, the next sync resets main and keeps the old commits on a branch named `rolled-back/<sha>`. Run the sync by hand with `sudo python3 -m ops.profiles.sync --no-botmode`.
+The agents keep their own clone at `/var/lib/agent-fleet/work/agent-fleet`. The merger moves it to the new main only after the health check passes. If the clone ever drifts away from the live main, the next sync resets main and keeps the old commits on a branch named `rolled-back/` plus the commit hash. Run the sync by hand with `sudo python3 -m ops.profiles.sync --no-botmode`.
 
 ## Pivot
 
