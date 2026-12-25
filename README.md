@@ -1,8 +1,6 @@
 # free-agent-fleet
 
-A small online business that runs itself on one Linux machine, for $0.
-
-A team of seven AI agents finds a real customer pain, builds a product, markets it, talks to customers, and learns from feedback. You stay in charge. The fleet asks before it ships, posts, or installs anything. A kill switch stops it at once.
+free-agent-fleet is a small online business that runs itself on one Linux machine, for $0. It is for one owner who wants seven AI agents to find a customer pain, build a product, market it, talk to customers, and learn from feedback. You stay in charge. The fleet asks before it ships, posts, or installs anything. A kill switch stops it at once.
 
 The fleet is built on [Hermes Agent](https://github.com/NousResearch/hermes-agent). It uses free model tiers, a self-hosted search engine, and the free plan of Cloudflare. It needs no credit card.
 
@@ -32,30 +30,51 @@ Read the terms of each provider before you run a business on it. Links are in `c
 ## What you need
 
 - A Debian 13 or Ubuntu 24.04 machine on x86-64 or arm64. It stays on 24 hours a day with a wired network.
-- 8 GB of RAM is comfortable. 4 GB works without a local model. 20 GB of free disk.
+- At least 4 GB of RAM (`AGENTS.md`, setup step 1). A local model needs 8 GB or more ([docs/PROVIDERS.md](docs/PROVIDERS.md)).
+- Free disk space for the pinned Docker images and the backup folder.
 - A free API key from one model provider. See [docs/PROVIDERS.md](docs/PROVIDERS.md).
 - One chat app for the control bot: Slack, Telegram, or Discord.
-- About 15 minutes.
 
 ## Quick start
 
-```
-git clone <the address of this repository>
+### Prerequisites
+
+- A machine that meets the list in [What you need](#what-you-need).
+- Git, curl, and a normal Linux login. The installer asks for sudo once.
+
+### Install
+
+Run these commands in order on the machine.
+
+```bash
+git clone https://github.com/shreyas-tech7/free-agent-fleet.git
 cd free-agent-fleet
 ./install.sh
 fleetctl setup
 ```
 
-`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
+`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. It checks the OS, systemd, RAM, and internet access first. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
 
 Then check the machine:
 
-```
+```bash
 fleetctl doctor
 fleetctl test
 ```
 
 Every part reports OK or WAITING_FOR_KEYS. The fleet stays idle until a model key exists.
+
+You can run the tests on a fresh clone before you install, as a normal user. The command needs Python 3, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH.
+
+```bash
+python3 -B -m pytest -m "not deployed" core/tests/policy tests/unit tests/injection
+```
+
+Output on this repository:
+
+```text
+2070 passed, 52 skipped in 426.75s (0:07:06)
+```
 
 If you use an AI coding agent, give it [docs/PROMPT_FOR_YOUR_AGENT.md](docs/PROMPT_FOR_YOUR_AGENT.md). It does the setup with you and stops only for steps that need your hands.
 
@@ -136,7 +155,7 @@ fleetctl test
 python3 -B -m pytest -m "not deployed" core/tests/policy tests/unit tests/injection
 ```
 
-The tests need Python 3.10 or newer, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH.
+The tests need Python 3, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH. CI runs Python 3.13 with the hash-locked packages in `vendor/gate-test-requirements.txt` (`.github/workflows/ci.yml`).
 CI runs the same tests on every push and pull request.
 
 ## Deploy
@@ -165,6 +184,14 @@ Secrets do not go in a `.env` file. `fleetctl secret set NAME` writes each one t
 - An approval cannot be revoked. One `release` approval covers every later post and deploy of a project.
 - The `spec` and `install` approvals are not checked in code.
 - Tests run as root fail, because the code then tries to change file owners.
+
+## Check the numbers in this README
+
+- Seven agents: `ls agents | wc -l` prints 7.
+- 150 words for the daily brief: `grep -n 'max_words=150' ops/briefing/render.py` shows the default.
+- $0 only: `grep -n 'def is_free' ops/router/freeonly.py` and the policy test `core/tests/policy/test_router_free_only.py`.
+- gitleaks 8.30.1: `grep GITLEAKS_VERSION vendor/pins.env` prints 8.30.1.
+- Three test suites: `grep -n 'SUITES = ' ops/fleetctl/testcmd.py` lists policy, unit, and injection.
 
 ## License
 
