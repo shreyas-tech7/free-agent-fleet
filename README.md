@@ -39,40 +39,31 @@ Read the terms of each provider before you run a business on it. Links are in `c
 
 ### Prerequisites
 
-- A machine that meets the list in [What you need](#what-you-need).
 - Git, curl, and a normal Linux login. The installer asks for sudo once.
-- Python 3, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH for the test check.
+- Python 3, the `venv` module, and gitleaks 8.30.1 on the PATH for the test check.
 
 ### Check the clone (no root)
 
-Run these commands on any Linux machine.
+Run these commands on any Linux machine. They need no key and no root.
 
 ```bash
 git clone https://github.com/shreyas-tech7/free-agent-fleet.git
 cd free-agent-fleet
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r vendor/gate-test.in
 python3 -B -m pytest -m "not deployed" core/tests/policy tests/unit tests/injection
 ```
 
 Output on this repository:
 
 ```text
-2070 passed, 52 skipped in 426.75s (0:07:06)
+2070 passed, 52 skipped in 379.07s (0:06:19)
 ```
 
-### Install on the machine (needs sudo and systemd)
+### Install on the machine
 
-Run these commands in order on the target machine. The preflight in `AGENTS.md` stops on anything older than Debian 13 or Ubuntu 24.04. The sandbox that ran the check above cannot run these steps.
-
-```bash
-./install.sh
-fleetctl setup
-fleetctl doctor
-fleetctl test
-```
-
-`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. It checks the OS, systemd, and internet access first, and it records the RAM tier. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
-
-The doctor checks every part. Every part reports OK or WAITING_FOR_KEYS. The fleet stays idle until a model key exists.
+The install commands need Debian 13 or Ubuntu 24.04, systemd, and sudo. Follow [docs/RUNBOOK.md](docs/RUNBOOK.md#install) and the setup steps in [AGENTS.md](AGENTS.md).
 
 If you use an AI coding agent, give it [docs/PROMPT_FOR_YOUR_AGENT.md](docs/PROMPT_FOR_YOUR_AGENT.md). It does the setup with you and stops only for steps that need your hands.
 
