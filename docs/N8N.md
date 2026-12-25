@@ -44,7 +44,7 @@ n8n listens on `127.0.0.1:5678` and nowhere else. Use one of these two ways.
 
 ### An SSH tunnel (the simple way)
 
-1. On your PC run: `ssh -L 5678:127.0.0.1:5678 YOUR_USER@YOUR_MACHINE`
+1. On your PC run a command like this with your own login and machine address: `ssh -L 5678:127.0.0.1:5678 alice@fleet-box`
 2. Open `http://localhost:5678` in your browser.
 3. Log in with the owner email and the owner password.
 4. To read the password, run this on the machine in your own terminal: `sudo fleetctl secret show N8N_OWNER_PASSWORD`. It works only in a real terminal. It hides the value again when you press Enter.
@@ -111,7 +111,7 @@ A monthly job (the 1st at 09:40) reads the n8n Migration Report and sends the co
 
 ## n8n-mcp for Claude Code
 
-The n8n-mcp helper gives Claude Code knowledge of n8n nodes and a way to validate workflows. It is for Claude Code only. Fleet agents never get it. It passed the install gate. See D-042 and `docs/UPGRADES.md`.
+The n8n-mcp helper gives Claude Code knowledge of n8n nodes and a way to validate workflows. It is for Claude Code only. Fleet agents never get it. It passed the install gate. See `vendor/LOCK.md` for the pinned version.
 
 To set it up, run these steps on the machine as the owner:
 
@@ -141,4 +141,4 @@ The wrapper sets stdio mode, quiet logs, no telemetry, and `WEBHOOK_SECURITY_MOD
 
 ## License
 
-n8n uses the Sustainable Use License. Internal use for your own business is allowed. Do not offer n8n to others as a hosted service. Enterprise features need a paid license and stay off. See `docs/UPGRADES.md`.
+n8n uses the Sustainable Use License. Internal use for your own business is allowed. Do not offer n8n to others as a hosted service. Enterprise features need a paid license and stay off. See `vendor/LOCK.md`.

@@ -8,7 +8,7 @@ The locked rules in `core/RULES.md` hold the full list. This page is the short f
 - Search the web and read public pages through the reader and the injection screen.
 - Pick a niche, plan a product, write code and run tests in its sandbox.
 - Write drafts of posts and replies. In dry-run they go to the outbox file only.
-- Open branches named `agent/<agent>/<topic>`. The merger checks each change.
+- Open branches named `agent/`, then the agent name, then the topic. The merger checks each change.
 - Send the daily brief to the owner.
 
 ## The fleet must never
