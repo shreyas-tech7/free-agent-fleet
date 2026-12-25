@@ -46,7 +46,7 @@ The users `fleet` and `fleetops` each run their own rootless Docker daemon.
 
 ## The agents
 
-Each agent is one Hermes profile. The files `agents/<name>/SOUL.md` and `agents/<name>/agent.yaml` define it. A sync step (`ops/profiles/sync.py`) makes the profile from them. It runs after each install, deploy, and update.
+Each agent is one Hermes profile. For each agent, the files `SOUL.md` and `agent.yaml` in its folder under `agents/` define it. A sync step (`ops/profiles/sync.py`) makes the profile from them. It runs after each install, deploy, and update.
 
 | Agent | Model | Reads outside text | Acts outside | Job |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ No agent holds a key. The Publisher, the Deployer, and the router hold them. See
 3. **Secrets have one reader.** The table in [SECURITY.md](SECURITY.md) names each reader.
 4. **The locked core is read-only to the fleet.** It holds the rules, the policy tests, the hidden tests,
    the kill switch code, and the Hermes managed config. Root owns it.
-5. **The merger is the only path in.** Agents commit to branches named `agent/<agent>/<topic>`.
+5. **The merger is the only path in.** Agents commit to branches whose name starts with `agent/`, then the agent name, then the topic.
    The merger runs the gates in a throwaway container with no network. It merges only when all gates pass.
 6. **The sandbox is the box.** Agent shell commands run in a rootless container. The container holds no secrets.
    It mounts only the working clone and a few read-only status folders.
@@ -130,4 +130,4 @@ n8n does the work that needs no model: schedules, event fan-out, health checks, 
 
 ## Choices the build made
 
-The log of decisions is `docs/DECISIONS.md` in the private repository.
+The log of decisions in this repository is `DECISIONS.md`. The build's full log is in the private repository.
