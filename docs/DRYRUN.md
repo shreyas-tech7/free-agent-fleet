@@ -94,7 +94,7 @@ Limits: No model keys yet. No payment account yet.
 What you can do:
 - No model provider key. Run `fleetctl setup` and add a free provider key.
 - No control bot. Run `fleetctl secret wizard --group control` to add a bot.
-- No cloudflare token. Run `fleetctl secret wizard --group deployer`. Guide: docs/HUMAN_STEPS.md.
+- No cloudflare token. Run `fleetctl secret wizard --group deployer`.
 ```
 
 ## What the run proves
