@@ -2,6 +2,21 @@
 
 Each section has commands that were tested on a real machine. Run them as your own user. `fleetctl` asks for `sudo` when it needs it.
 
+## Install
+
+Run these commands in order on the target machine. They need Debian 13 or Ubuntu 24.04, systemd, and sudo. The preflight in `AGENTS.md` checks the OS, RAM, disk, systemd, and internet access first.
+
+```bash
+./install.sh
+fleetctl setup
+fleetctl doctor
+fleetctl test
+```
+
+`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. It checks the OS, systemd, and internet access first, and it records the RAM tier. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
+
+`fleetctl doctor` checks every part. Every part reports OK or WAITING_FOR_KEYS. The fleet stays idle until a model key exists.
+
 ## Look at the state
 
 ```bash
