@@ -103,7 +103,7 @@ The size of a tool result: median 386 characters, 90th percentile 8,140, largest
 | caveman | Not tried. Kanban comments are already short by rule. | Watch |
 | serena | Not tried. The product code is small, and a language server adds memory and a large install. | Watch |
 
-The full list with the other ratings is in `docs/UPGRADES.md`.
+The full list with the other ratings is in the owner's decision log.
 
 ## 4. After
 
@@ -169,7 +169,7 @@ The fleet is not the biggest user of tokens. Claude Code, which builds the fleet
 | Prompt 3 (this build) | 1,050 | 1,605,178 | 4,177,583 | 502,096,345 |
 | All four | 2,009 | 3,094,886 | 7,345,370 | 893,393,026 |
 
-A long context is read again at each call. That is why a cache read of 500 million tokens comes from 1,050 calls. The owner's own use of ccusage is a decision in `docs/BLOCKED.md`.
+A long context is read again at each call. That is why a cache read of 500 million tokens comes from 1,050 calls. The owner's own use of ccusage is a decision in the owner's decision log.
 
 ## 6. What to do next
 
