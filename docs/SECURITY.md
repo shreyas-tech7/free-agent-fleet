@@ -60,11 +60,11 @@ Local tokens work only on `127.0.0.1` and only through a gated service. Each tok
 
 1. The research agent files a skill request. It never installs anything.
 2. The security agent checks that the source is official. It reads the files as data and rejects scripts, hooks, and odd links.
-3. The skill goes into `skills/<name>/` on a branch, with its source, its commit, and the hash of each original file.
+3. The skill goes into a folder named after the skill under `skills/` on a branch, with its source, its commit, and the hash of each original file.
 4. The merger runs the Cisco skill scanner, the secret scan, and the locked tests in a throwaway container with no network. Each skill file must be 15 KB or less.
 5. Updates stay off. A new version needs a new request with a new pinned commit.
 
-The 23 skills that ship with the project passed the same scanner. See `vendor/LOCK.md`.
+The 30 vendored skills that ship with the project passed the same scanner. See `vendor/LOCK.md`. Run `find skills -name UPSTREAM.md | wc -l` to count them.
 
 ## How an injection is stopped
 
