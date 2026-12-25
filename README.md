@@ -29,8 +29,8 @@ Read the terms of each provider before you run a business on it. Links are in `c
 
 ## What you need
 
-- A Debian 13 or Ubuntu 24.04 machine on x86-64 or arm64. It stays on 24 hours a day with a wired network.
-- At least 4 GB of RAM (`AGENTS.md`, setup step 1). A local model needs 8 GB or more ([docs/PROVIDERS.md](docs/PROVIDERS.md)).
+- A Debian 12 or newer, or Ubuntu 22.04 or newer, machine on x86-64 or arm64 (`install.sh`). Apply the stricter preflight in `AGENTS.md`: Debian 13 or Ubuntu 24.04. It stays on 24 hours a day with a wired network.
+- At least 4 GB of RAM (`AGENTS.md`, setup step 1). A local model needs 8 GB or more ([docs/PROVIDERS.md](docs/PROVIDERS.md), `grep -n '8 GB' docs/PROVIDERS.md`).
 - Free disk space for the pinned Docker images and the backup folder.
 - A free API key from one model provider. See [docs/PROVIDERS.md](docs/PROVIDERS.md).
 - One chat app for the control bot: Slack, Telegram, or Discord.
@@ -41,32 +41,15 @@ Read the terms of each provider before you run a business on it. Links are in `c
 
 - A machine that meets the list in [What you need](#what-you-need).
 - Git, curl, and a normal Linux login. The installer asks for sudo once.
+- Python 3, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH for the test check.
 
-### Install
+### Check the clone (no root)
 
-Run these commands in order on the machine.
+Run these commands on any Linux machine.
 
 ```bash
 git clone https://github.com/shreyas-tech7/free-agent-fleet.git
 cd free-agent-fleet
-./install.sh
-fleetctl setup
-```
-
-`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. It checks the OS, systemd, RAM, and internet access first. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
-
-Then check the machine:
-
-```bash
-fleetctl doctor
-fleetctl test
-```
-
-Every part reports OK or WAITING_FOR_KEYS. The fleet stays idle until a model key exists.
-
-You can run the tests on a fresh clone before you install, as a normal user. The command needs Python 3, PyYAML, jsonschema, pytest, and gitleaks 8.30.1 on the PATH.
-
-```bash
 python3 -B -m pytest -m "not deployed" core/tests/policy tests/unit tests/injection
 ```
 
@@ -75,6 +58,21 @@ Output on this repository:
 ```text
 2070 passed, 52 skipped in 426.75s (0:07:06)
 ```
+
+### Install on the machine (needs sudo and systemd)
+
+Run these commands in order on the target machine. The preflight in `AGENTS.md` stops on anything older than Debian 13 or Ubuntu 24.04. The sandbox that ran the check above cannot run these steps.
+
+```bash
+./install.sh
+fleetctl setup
+fleetctl doctor
+fleetctl test
+```
+
+`./install.sh` is safe to run twice. It pins every version, uses only official sources, and never asks for a key. It checks the OS, systemd, and internet access first, and it records the RAM tier. `fleetctl setup` is a guided wizard. It takes one free provider key, one chat app, and the n8n owner account. Keys go in with hidden input and are never printed.
+
+The doctor checks every part. Every part reports OK or WAITING_FOR_KEYS. The fleet stays idle until a model key exists.
 
 If you use an AI coding agent, give it [docs/PROMPT_FOR_YOUR_AGENT.md](docs/PROMPT_FOR_YOUR_AGENT.md). It does the setup with you and stops only for steps that need your hands.
 
@@ -191,6 +189,9 @@ Secrets do not go in a `.env` file. `fleetctl secret set NAME` writes each one t
 - 150 words for the daily brief: `grep -n 'max_words=150' ops/briefing/render.py` shows the default.
 - $0 only: `grep -n 'def is_free' ops/router/freeonly.py` and the policy test `core/tests/policy/test_router_free_only.py`.
 - gitleaks 8.30.1: `grep GITLEAKS_VERSION vendor/pins.env` prints 8.30.1.
+- 80 percent slowdown: `grep -n 'slowdown_percent' config/fleet.example.yaml ops/quota/tracker.py`.
+- 8 GB for a local model: `grep -n '8 GB' docs/PROVIDERS.md`.
+- OS support: `grep -n 'Debian' install.sh` and `grep -n 'Debian 13' AGENTS.md`.
 - Three test suites: `grep -n 'SUITES = ' ops/fleetctl/testcmd.py` lists policy, unit, and injection.
 
 ## License
